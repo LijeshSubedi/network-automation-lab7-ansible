@@ -1,0 +1,25 @@
+- name: Configure Router Hostname
+  hosts: cisco_devices
+  gather_facts: no
+
+  tasks:
+    - name: Get hostname before change
+      ios_facts:
+      register: before
+
+    - name: Change hostname
+      ios_config:
+        lines:
+          - hostname NEW_ROUTER
+
+    - name: Get hostname after change
+      ios_facts:
+      register: after
+
+    - name: Show old hostname
+      debug:
+        var: before.ansible_facts.ansible_net_hostname
+
+    - name: Show new hostname
+      debug:
+        var: after.ansible_facts.ansible_net_hostname
